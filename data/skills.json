@@ -1,0 +1,404 @@
+{
+  "Python Programming": {
+    "name": "Python Programming",
+    "category": "Programming",
+    "level": "Beginner",
+    "related_courses": ["Python for Absolute Beginners", "Python Programming Masterclass"]
+  },
+  "SQL": {
+    "name": "SQL",
+    "category": "Databases",
+    "level": "Beginner",
+    "related_courses": ["SQL for Beginners", "Advanced SQL for Data Analysis"]
+  },
+  "Machine Learning": {
+    "name": "Machine Learning",
+    "category": "Data Science",
+    "level": "Intermediate",
+    "related_courses": ["Machine Learning Fundamentals", "Advanced Machine Learning"]
+  },
+  "Deep Learning": {
+    "name": "Deep Learning",
+    "category": "Data Science",
+    "level": "Advanced",
+    "related_courses": ["Deep Learning with TensorFlow", "Deep Learning with PyTorch"]
+  },
+  "Statistics": {
+    "name": "Statistics",
+    "category": "Mathematics",
+    "level": "Beginner",
+    "related_courses": ["Probability and Statistics", "Inferential Statistics"]
+  },
+  "Data Visualization": {
+    "name": "Data Visualization",
+    "category": "Data Science",
+    "level": "Beginner",
+    "related_courses": ["Data Visualization with Matplotlib", "Tableau for Beginners"]
+  },
+  "Docker": {
+    "name": "Docker",
+    "category": "DevOps",
+    "level": "Intermediate",
+    "related_courses": ["Docker Fundamentals", "Docker for Developers"]
+  },
+  "Kubernetes": {
+    "name": "Kubernetes",
+    "category": "DevOps",
+    "level": "Advanced",
+    "related_courses": ["Kubernetes Administration", "Kubernetes for Developers"]
+  },
+  "AWS": {
+    "name": "AWS",
+    "category": "Cloud Computing",
+    "level": "Intermediate",
+    "related_courses": ["AWS Cloud Practitioner", "AWS Solutions Architect"]
+  },
+  "Azure": {
+    "name": "Azure",
+    "category": "Cloud Computing",
+    "level": "Intermediate",
+    "related_courses": ["Azure Fundamentals", "Azure Data Engineering"]
+  },
+  "GCP": {
+    "name": "GCP",
+    "category": "Cloud Computing",
+    "level": "Intermediate",
+    "related_courses": ["Google Cloud Fundamentals", "GCP Professional Data Engineer"]
+  },
+  "React": {
+    "name": "React",
+    "category": "Frontend Development",
+    "level": "Intermediate",
+    "related_courses": ["React Fundamentals", "Advanced React Patterns"]
+  },
+  "JavaScript": {
+    "name": "JavaScript",
+    "category": "Programming",
+    "level": "Beginner",
+    "related_courses": ["JavaScript for Beginners", "Advanced JavaScript Concepts"]
+  },
+  "Java": {
+    "name": "Java",
+    "category": "Programming",
+    "level": "Beginner",
+    "related_courses": ["Java Programming for Beginners", "Advanced Java Development"]
+  },
+  "Git": {
+    "name": "Git",
+    "category": "DevOps",
+    "level": "Beginner",
+    "related_courses": ["Git and GitHub Fundamentals", "Advanced Git Workflows"]
+  },
+  "Linux": {
+    "name": "Linux",
+    "category": "Operating Systems",
+    "level": "Beginner",
+    "related_courses": ["Linux Command Line for Beginners", "Linux System Administration"]
+  },
+  "Flask": {
+    "name": "Flask",
+    "category": "Backend Development",
+    "level": "Intermediate",
+    "related_courses": ["Flask Web Development", "Advanced Flask Applications"]
+  },
+  "Django": {
+    "name": "Django",
+    "category": "Backend Development",
+    "level": "Intermediate",
+    "related_courses": ["Django for Beginners", "Advanced Django Development"]
+  },
+  "Node.js": {
+    "name": "Node.js",
+    "category": "Backend Development",
+    "level": "Intermediate",
+    "related_courses": ["Node.js Fundamentals", "Advanced Node.js Development"]
+  },
+  "MongoDB": {
+    "name": "MongoDB",
+    "category": "Databases",
+    "level": "Intermediate",
+    "related_courses": ["MongoDB Fundamentals", "Advanced MongoDB Design Patterns"]
+  },
+  "PostgreSQL": {
+    "name": "PostgreSQL",
+    "category": "Databases",
+    "level": "Intermediate",
+    "related_courses": ["PostgreSQL for Beginners", "Advanced PostgreSQL Performance Tuning"]
+  },
+  "Computer Vision": {
+    "name": "Computer Vision",
+    "category": "Artificial Intelligence",
+    "level": "Advanced",
+    "related_courses": ["Computer Vision Fundamentals", "Advanced Computer Vision with OpenCV"]
+  },
+  "Natural Language Processing": {
+    "name": "Natural Language Processing",
+    "category": "Artificial Intelligence",
+    "level": "Advanced",
+    "related_courses": ["NLP Fundamentals", "Advanced NLP with Transformers"]
+  },
+  "Reinforcement Learning": {
+    "name": "Reinforcement Learning",
+    "category": "Artificial Intelligence",
+    "level": "Advanced",
+    "related_courses": ["Reinforcement Learning Fundamentals", "Deep Reinforcement Learning"]
+  },
+  "TensorFlow": {
+    "name": "TensorFlow",
+    "category": "Machine Learning Frameworks",
+    "level": "Intermediate",
+    "related_courses": ["Deep Learning with TensorFlow", "TensorFlow Serving and Deployment"]
+  },
+  "PyTorch": {
+    "name": "PyTorch",
+    "category": "Machine Learning Frameworks",
+    "level": "Intermediate",
+    "related_courses": ["Deep Learning with PyTorch", "PyTorch for Computer Vision"]
+  },
+  "Pandas": {
+    "name": "Pandas",
+    "category": "Data Analysis",
+    "level": "Beginner",
+    "related_courses": ["Data Analysis with Pandas", "Advanced Pandas Techniques"]
+  },
+  "NumPy": {
+    "name": "NumPy",
+    "category": "Data Analysis",
+    "level": "Beginner",
+    "related_courses": ["Scientific Computing with NumPy", "Numerical Methods with NumPy"]
+  },
+  "ETL": {
+    "name": "ETL",
+    "category": "Data Engineering",
+    "level": "Intermediate",
+    "related_courses": ["ETL Pipeline Development", "Advanced ETL with Apache Airflow"]
+  },
+  "Data Engineering": {
+    "name": "Data Engineering",
+    "category": "Data Engineering",
+    "level": "Intermediate",
+    "related_courses": ["Data Engineering Fundamentals", "Data Engineering on AWS"]
+  },
+  "CI/CD": {
+    "name": "CI/CD",
+    "category": "DevOps",
+    "level": "Intermediate",
+    "related_courses": ["CI/CD Pipeline Fundamentals", "CI/CD with GitHub Actions"]
+  },
+  "DevOps": {
+    "name": "DevOps",
+    "category": "DevOps",
+    "level": "Intermediate",
+    "related_courses": ["DevOps Fundamentals", "Advanced DevOps Practices"]
+  },
+  "Blockchain": {
+    "name": "Blockchain",
+    "category": "Emerging Technology",
+    "level": "Intermediate",
+    "related_courses": ["Blockchain Fundamentals", "Blockchain Development with Ethereum"]
+  },
+  "Solidity": {
+    "name": "Solidity",
+    "category": "Blockchain Development",
+    "level": "Advanced",
+    "related_courses": ["Solidity Programming", "Smart Contract Development"]
+  },
+  "Flutter": {
+    "name": "Flutter",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "related_courses": ["Flutter for Beginners", "Advanced Flutter Development"]
+  },
+  "Angular": {
+    "name": "Angular",
+    "category": "Frontend Development",
+    "level": "Intermediate",
+    "related_courses": ["Angular Fundamentals", "Advanced Angular Development"]
+  },
+  "Vue.js": {
+    "name": "Vue.js",
+    "category": "Frontend Development",
+    "level": "Intermediate",
+    "related_courses": ["Vue.js Fundamentals", "Advanced Vue.js Development"]
+  },
+  "TypeScript": {
+    "name": "TypeScript",
+    "category": "Programming",
+    "level": "Intermediate",
+    "related_courses": ["TypeScript Fundamentals", "Advanced TypeScript Patterns"]
+  },
+  "C++": {
+    "name": "C++",
+    "category": "Programming",
+    "level": "Intermediate",
+    "related_courses": ["C++ for Beginners", "Advanced C++ Programming"]
+  },
+  "Go": {
+    "name": "Go",
+    "category": "Programming",
+    "level": "Intermediate",
+    "related_courses": ["Go Programming for Beginners", "Advanced Go Development"]
+  },
+  "Swift": {
+    "name": "Swift",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "related_courses": ["Swift for Beginners", "Advanced Swift Development"]
+  },
+  "Kotlin": {
+    "name": "Kotlin",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "related_courses": ["Kotlin for Beginners", "Kotlin for Android Development"]
+  },
+  "Android Development": {
+    "name": "Android Development",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "related_courses": ["Android Fundamentals", "Advanced Android Development"]
+  },
+  "iOS Development": {
+    "name": "iOS Development",
+    "category": "Mobile Development",
+    "level": "Intermediate",
+    "related_courses": ["iOS Development with Swift", "Advanced iOS Development"]
+  },
+  "Embedded Systems": {
+    "name": "Embedded Systems",
+    "category": "Hardware",
+    "level": "Advanced",
+    "related_courses": ["Embedded Systems Fundamentals", "Advanced Embedded Programming"]
+  },
+  "IoT": {
+    "name": "IoT",
+    "category": "Emerging Technology",
+    "level": "Intermediate",
+    "related_courses": ["IoT Fundamentals", "IoT with Arduino and Raspberry Pi"]
+  },
+  "Cybersecurity": {
+    "name": "Cybersecurity",
+    "category": "Security",
+    "level": "Intermediate",
+    "related_courses": ["Cybersecurity Fundamentals", "Advanced Network Security"]
+  },
+  "Ethical Hacking": {
+    "name": "Ethical Hacking",
+    "category": "Security",
+    "level": "Advanced",
+    "related_courses": ["Ethical Hacking Fundamentals", "Penetration Testing Mastery"]
+  },
+  "Data Analysis": {
+    "name": "Data Analysis",
+    "category": "Data Science",
+    "level": "Beginner",
+    "related_courses": ["Data Analysis Fundamentals", "Data Analysis with Python"]
+  },
+  "Feature Engineering": {
+    "name": "Feature Engineering",
+    "category": "Data Science",
+    "level": "Intermediate",
+    "related_courses": ["Feature Engineering Fundamentals", "Advanced Feature Engineering"]
+  },
+  "Model Deployment": {
+    "name": "Model Deployment",
+    "category": "Machine Learning Operations",
+    "level": "Intermediate",
+    "related_courses": ["Model Deployment Fundamentals", "ML Model Serving with FastAPI"]
+  },
+  "MLOps": {
+    "name": "MLOps",
+    "category": "Machine Learning Operations",
+    "level": "Advanced",
+    "related_courses": ["MLOps Fundamentals", "Advanced MLOps with MLflow"]
+  },
+  "Spark": {
+    "name": "Spark",
+    "category": "Big Data",
+    "level": "Intermediate",
+    "related_courses": ["Apache Spark Fundamentals", "Advanced Spark with PySpark"]
+  },
+  "Kafka": {
+    "name": "Kafka",
+    "category": "Big Data",
+    "level": "Advanced",
+    "related_courses": ["Apache Kafka Fundamentals", "Kafka Streams and Data Pipelines"]
+  },
+  "Redis": {
+    "name": "Redis",
+    "category": "Databases",
+    "level": "Intermediate",
+    "related_courses": ["Redis Fundamentals", "Redis for Caching and Messaging"]
+  },
+  "GraphQL": {
+    "name": "GraphQL",
+    "category": "API Development",
+    "level": "Intermediate",
+    "related_courses": ["GraphQL Fundamentals", "Advanced GraphQL with Apollo"]
+  },
+  "REST API": {
+    "name": "REST API",
+    "category": "API Development",
+    "level": "Intermediate",
+    "related_courses": ["RESTful API Design", "Building REST APIs with Flask"]
+  },
+  "HTML/CSS": {
+    "name": "HTML/CSS",
+    "category": "Web Development",
+    "level": "Beginner",
+    "related_courses": ["HTML and CSS for Beginners", "Advanced CSS Layouts"]
+  },
+  "Excel": {
+    "name": "Excel",
+    "category": "Data Analysis",
+    "level": "Beginner",
+    "related_courses": ["Excel for Data Analysis", "Advanced Excel Functions and Macros"]
+  },
+  "Power BI": {
+    "name": "Power BI",
+    "category": "Data Visualization",
+    "level": "Intermediate",
+    "related_courses": ["Power BI Fundamentals", "Advanced Power BI DAX"]
+  },
+  "Tableau": {
+    "name": "Tableau",
+    "category": "Data Visualization",
+    "level": "Intermediate",
+    "related_courses": ["Tableau for Beginners", "Advanced Tableau Dashboarding"]
+  },
+  "R": {
+    "name": "R",
+    "category": "Programming",
+    "level": "Beginner",
+    "related_courses": ["R Programming for Beginners", "Statistical Analysis with R"]
+  },
+  "Bayesian Statistics": {
+    "name": "Bayesian Statistics",
+    "category": "Mathematics",
+    "level": "Advanced",
+    "related_courses": ["Bayesian Statistics Fundamentals", "Bayesian Machine Learning"]
+  },
+  "Calculus": {
+    "name": "Calculus",
+    "category": "Mathematics",
+    "level": "Beginner",
+    "related_courses": ["Calculus for Machine Learning", "Multivariable Calculus"]
+  },
+  "Linear Algebra": {
+    "name": "Linear Algebra",
+    "category": "Mathematics",
+    "level": "Beginner",
+    "related_courses": ["Linear Algebra for Data Science", "Advanced Linear Algebra"]
+  },
+  "Probability": {
+    "name": "Probability",
+    "category": "Mathematics",
+    "level": "Beginner",
+    "related_courses": ["Probability and Statistics", "Advanced Probability Theory"]
+  },
+  "Time Series Analysis": {
+    "name": "Time Series Analysis",
+    "category": "Data Science",
+    "level": "Intermediate",
+    "related_courses": ["Time Series Analysis Fundamentals", "Advanced Time Series Forecasting"]
+  }
+}
