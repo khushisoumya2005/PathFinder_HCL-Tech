@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPath AI - Your AI-powered Personalized Learning Journey</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="landing-body">
+    <nav class="landing-nav">
+        <div class="logo">
+            <span class="logo-icon">&#9672;</span>
+            <span class="logo-text">LearnPath <span class="logo-ai">AI</span></span>
+        </div>
+        <div class="landing-nav-links">
+            <a href="/onboarding" class="btn btn-primary">Get Started</a>
+            <a href="/dashboard" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.15);">Demo</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-aurora" aria-hidden="true">
+            <span class="aurora a1"></span>
+            <span class="aurora a2"></span>
+            <span class="aurora a3"></span>
+            <span class="aurora a4"></span>
+        </div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-badge shiny-text">AI-Powered Learning Platform</div>
+            <h1 class="hero-title">Learn Smarter.<br><span class="gradient-text">Build Your Future.</span></h1>
+            <p class="hero-subtitle">AI-powered personalized learning paths based on your skills, goals and progress. Discover what to learn next, why it matters, and how your journey evolves.</p>
+            <div class="hero-actions">
+                <a href="/onboarding" class="btn btn-primary btn-lg">Build My Learning Path</a>
+                <a href="/dashboard" class="btn btn-outline btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.15);">Explore Demo</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="roadmap-preview">
+                <div class="preview-phase completed">
+                    <div class="phase-dot completed"></div>
+                    <span>Python Basics</span>
+                </div>
+                <div class="preview-connector"></div>
+                <div class="preview-phase completed">
+                    <div class="phase-dot completed"></div>
+                    <span>SQL Fundamentals</span>
+                </div>
+                <div class="preview-connector"></div>
+                <div class="preview-phase active">
+                    <div class="phase-dot active"></div>
+                    <span>Machine Learning</span>
+                </div>
+                <div class="preview-connector"></div>
+                <div class="preview-phase">
+                    <div class="phase-dot"></div>
+                    <span>Deep Learning</span>
+                </div>
+                <div class="preview-connector"></div>
+                <div class="preview-phase">
+                    <div class="phase-dot"></div>
+                    <span>Data Scientist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#9733;</div>
+                <h3>AI-Powered Recommendations</h3>
+                <p>Our ML model analyzes your interests and matches you with the most relevant learning resources using TF-IDF and similarity analysis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#10148;</div>
+                <h3>Adaptive Learning Path</h3>
+                <p>Your roadmap evolves with your progress. Mark courses complete, skip what you know, and get real-time path adjustments.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9881;</div>
+                <h3>Explainable Skill Gaps</h3>
+                <p>See exactly which skills you're missing for your career goal, why they matter, and the priority order to learn them.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Tell Us About Yourself</h4>
+                <p>Describe your skills, goals, and experience in natural language.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>AI Analyzes Your Profile</h4>
+                <p>Our ML model identifies gaps and finds the best resources for you.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Get Your Roadmap</h4>
+                <p>Receive a personalized, prerequisite-aware learning path.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Learn & Adapt</h4>
+                <p>Track progress and watch your path adapt to your feedback.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <p>Built for HCLTech AMPlified AI Challenge Round 2</p>
+        <p class="footer-sub">LearnPath AI - Your AI-powered personalized learning journey</p>
+    </footer>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.161.0/build/three.module.js"
+      }
+    }
+    </script>
+    <script type="module" src="{{ url_for('static', filename='js/three-hero.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}My Profile - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>My Profile</h1>
+    <p class="page-subtitle">Manage your learner profile and preferences.</p>
+</div>
+
+<div class="profile-layout">
+    <div class="panel profile-main">
+        <div class="panel-header">
+            <h3>Profile Information</h3>
+            <button class="btn btn-sm btn-primary" onclick="editProfile()">Edit Profile</button>
+        </div>
+        <div class="panel-body">
+            <div class="profile-grid">
+                <div class="profile-field">
+                    <label>Name</label>
+                    <span id="p-name">{{ profile.name }}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Experience Level</label>
+                    <span class="badge badge-{{ profile.experience|lower }}">{{ profile.experience }}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Career Goal</label>
+                    <span id="p-goal">{{ profile.career_goal }}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Learning Preference</label>
+                    <span id="p-pref">{{ profile.learning_preference }}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Weekly Learning Hours</label>
+                    <span id="p-hours">{{ profile.weekly_hours }} hours</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Current Skills</h3>
+        </div>
+        <div class="panel-body">
+            <div class="skills-list" id="current-skills">
+                {% for skill in profile.skills %}
+                <span class="skill-tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Interests</h3>
+        </div>
+        <div class="panel-body">
+            <div class="skills-list" id="interests-list">
+                {% for interest in profile.interests %}
+                <span class="skill-tag tag-interest">{{ interest }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Completed Courses</h3>
+        </div>
+        <div class="panel-body" id="completed-list">
+            {% if profile.completed_courses %}
+                {% for course in profile.completed_courses %}
+                <span class="skill-tag tag-completed">{{ course }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="empty-state">No courses completed yet. Start your journey!</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="panel panel-conversational">
+        <div class="panel-header">
+            <h3>Update with Natural Language</h3>
+        </div>
+        <div class="panel-body">
+            <p class="help-text">Tell us about yourself and we'll update your profile automatically.</p>
+            <div class="input-group">
+                <textarea id="profile-input" class="form-input" rows="3" placeholder="e.g., I'm an AIML student. I know Python, SQL and basic ML. I want to become a Data Scientist."></textarea>
+                <button class="btn btn-primary" onclick="analyzeProfile()">Analyze & Update</button>
+            </div>
+            <div id="parse-result" class="parse-result" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Profile</h3>
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="edit-name" class="form-input" value="{{ profile.name }}">
+            </div>
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="edit-experience" class="form-input">
+                    <option value="Beginner" {% if profile.experience == 'Beginner' %}selected{% endif %}>Beginner</option>
+                    <option value="Intermediate" {% if profile.experience == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+                    <option value="Advanced" {% if profile.experience == 'Advanced' %}selected{% endif %}>Advanced</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Career Goal</label>
+                <select id="edit-goal" class="form-input">
+                    <option value="Data Scientist" {% if profile.career_goal == 'Data Scientist' %}selected{% endif %}>Data Scientist</option>
+                    <option value="Machine Learning Engineer" {% if profile.career_goal == 'Machine Learning Engineer' %}selected{% endif %}>Machine Learning Engineer</option>
+                    <option value="Full Stack Developer" {% if profile.career_goal == 'Full Stack Developer' %}selected{% endif %}>Full Stack Developer</option>
+                    <option value="Cloud/DevOps Engineer" {% if profile.career_goal == 'Cloud/DevOps Engineer' %}selected{% endif %}>Cloud/DevOps Engineer</option>
+                    <option value="Data Engineer" {% if profile.career_goal == 'Data Engineer' %}selected{% endif %}>Data Engineer</option>
+                    <option value="AI/Deep Learning Engineer" {% if profile.career_goal == 'AI/Deep Learning Engineer' %}selected{% endif %}>AI/Deep Learning Engineer</option>
+                    <option value="Cybersecurity Analyst" {% if profile.career_goal == 'Cybersecurity Analyst' %}selected{% endif %}>Cybersecurity Analyst</option>
+                    <option value="Mobile Developer" {% if profile.career_goal == 'Mobile Developer' %}selected{% endif %}>Mobile Developer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Learning Preference</label>
+                <select id="edit-pref" class="form-input">
+                    <option value="Project-based" {% if profile.learning_preference == 'Project-based' %}selected{% endif %}>Project-based</option>
+                    <option value="Video-based" {% if profile.learning_preference == 'Video-based' %}selected{% endif %}>Video-based</option>
+                    <option value="Reading" {% if profile.learning_preference == 'Reading' %}selected{% endif %}>Reading</option>
+                    <option value="Mixed" {% if profile.learning_preference == 'Mixed' %}selected{% endif %}>Mixed</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Weekly Hours</label>
+                <input type="number" id="edit-hours" class="form-input" value="{{ profile.weekly_hours }}" min="1" max="60">
+            </div>
+            <div class="form-group">
+                <label>Skills (comma-separated)</label>
+                <input type="text" id="edit-skills" class="form-input" value="{{ profile.skills|join(', ') }}">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function editProfile() {
+    document.getElementById('edit-modal').style.display = 'flex';
+}
+function closeModal() {
+    document.getElementById('edit-modal').style.display = 'none';
+}
+function saveProfile() {
+    const data = {
+        name: document.getElementById('edit-name').value,
+        experience: document.getElementById('edit-experience').value,
+        career_goal: document.getElementById('edit-goal').value,
+        learning_preference: document.getElementById('edit-pref').value,
+        weekly_hours: parseInt(document.getElementById('edit-hours').value),
+        skills: document.getElementById('edit-skills').value.split(',').map(s => s.trim()).filter(Boolean),
+    };
+    fetch('/api/profile', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(result => {
+        if (result.success) {
+            location.reload();
+        }
+    });
+}
+function analyzeProfile() {
+    const text = document.getElementById('profile-input').value;
+    if (!text.trim()) return;
+    const resultDiv = document.getElementById('parse-result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<div class="loading-text">Analyzing your profile...</div>';
+
+    fetch('/api/analyze-profile', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: text})
+    })
+    .then(r => r.json())
+    .then(result => {
+        if (result.success) {
+            resultDiv.innerHTML = '<div class="success-text">Profile updated successfully! <a href="/dashboard">View Dashboard</a></div>';
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            resultDiv.innerHTML = '<div class="error-text">Could not analyze profile. Please try again.</div>';
+        }
+    })
+    .catch(() => {
+        resultDiv.innerHTML = '<div class="error-text">Error connecting to server.</div>';
+    });
+}
+</script>
+{% endblock %}

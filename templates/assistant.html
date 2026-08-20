@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>AI Learning Assistant</h1>
+    <p class="page-subtitle">Ask anything about your learning journey.</p>
+</div>
+
+<div class="chat-layout">
+    <div class="chat-container">
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-message assistant">
+                <div class="chat-avatar">AI</div>
+                <div class="chat-bubble">
+                    Hi {{ profile.name }}! I'm your AI learning assistant. I know you're working toward becoming a <strong>{{ profile.career_goal }}</strong> and you currently know <strong>{{ profile.skills|join(', ') }}</strong>. Ask me anything about your learning journey!
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <div class="quick-prompts">
+                <button class="quick-prompt" onclick="askQuick('What should I learn next and why?')">What should I learn next?</button>
+                <button class="quick-prompt" onclick="askQuick('Why was this recommendation given?')">Why this recommendation?</button>
+                <button class="quick-prompt" onclick="askQuick('What project should I build?')">What project should I build?</button>
+                <button class="quick-prompt" onclick="askQuick('How long will my roadmap take?')">How long will my roadmap take?</button>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chat-input" class="form-input" placeholder="Ask about your learning journey..." onkeypress="if(event.key==='Enter')sendChat()">
+                <button class="btn btn-primary" onclick="sendChat()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-sidebar">
+        <div class="panel">
+            <div class="panel-header"><h3>Context</h3></div>
+            <div class="panel-body">
+                <div class="context-item">
+                    <span class="context-label">Goal</span>
+                    <span class="context-value">{{ profile.career_goal }}</span>
+                </div>
+                <div class="context-item">
+                    <span class="context-label">Level</span>
+                    <span class="context-value">{{ profile.experience }}</span>
+                </div>
+                <div class="context-item">
+                    <span class="context-label">Skills</span>
+                    <span class="context-value">{{ profile.skills|join(', ') }}</span>
+                </div>
+                <div class="context-item">
+                    <span class="context-label">Completed</span>
+                    <span class="context-value">{{ profile.completed_courses|length }} courses</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function sendChat() {
+    const input = document.getElementById('chat-input');
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    addMessage('user', question);
+
+    // Show typing indicator
+    const typing = addTyping();
+
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question: question})
+    })
+    .then(r => r.json())
+    .then(result => {
+        typing.remove();
+        if (result.success) {
+            addMessage('assistant', result.response);
+        } else {
+            addMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+        }
+    })
+    .catch(() => {
+        typing.remove();
+        addMessage('assistant', 'Sorry, I could not connect to the server. Please try again.');
+    });
+}
+
+function askQuick(question) {
+    document.getElementById('chat-input').value = question;
+    sendChat();
+}
+
+function addMessage(role, text) {
+    const container = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = `chat-message ${role}`;
+    const avatar = role === 'user' ? '{{ profile.name[0] }}' : 'AI';
+    div.innerHTML = `
+        <div class="chat-avatar">${avatar}</div>
+        <div class="chat-bubble">${text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+    `;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+}
+
+function addTyping() {
+    const container = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-message assistant';
+    div.innerHTML = '<div class="chat-avatar">AI</div><div class="chat-bubble typing-indicator"><span></span><span></span><span></span></div>';
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    return div;
+}
+</script>
+{% endblock %}

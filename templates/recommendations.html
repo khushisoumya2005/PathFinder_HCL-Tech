@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Recommendations - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Recommendations</h1>
+    <p class="page-subtitle">Personalized course recommendations based on your profile and goals.</p>
+</div>
+
+<div class="rec-input-section">
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Describe Your Learning Interest</h3>
+        </div>
+        <div class="panel-body">
+            <div class="input-group">
+                <textarea id="interest-input" class="form-input" rows="2" placeholder="e.g., I want to learn about machine learning for data science projects"></textarea>
+                <button class="btn btn-primary" onclick="getRecommendations()">Get Recommendations</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rec-loading" id="rec-loading" style="display:none;">
+    <div class="loading-text">Analyzing with ML model and generating recommendations...</div>
+</div>
+
+<div class="recommendations-grid" id="recommendations-grid">
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function getRecommendations() {
+    const text = document.getElementById('interest-input').value || 
+                 '{{ profile.skills|join(" ") }} {{ profile.career_goal }}';
+    document.getElementById('rec-loading').style.display = 'block';
+    document.getElementById('recommendations-grid').innerHTML = '';
+
+    fetch('/api/recommend', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: text})
+    })
+    .then(r => r.json())
+    .then(result => {
+        document.getElementById('rec-loading').style.display = 'none';
+        if (result.success && result.results.recommendations) {
+            renderRecommendations(result.results.recommendations);
+        } else {
+            document.getElementById('recommendations-grid').innerHTML = '<p class="empty-state">No recommendations available. Try describing your interest.</p>';
+        }
+    })
+    .catch(err => {
+        document.getElementById('rec-loading').style.display = 'none';
+        document.getElementById('recommendations-grid').innerHTML = '<p class="error-text">Error loading recommendations.</p>';
+    });
+}
+
+function renderRecommendations(recs) {
+    const grid = document.getElementById('recommendations-grid');
+    grid.innerHTML = recs.map(r => `
+        <div class="rec-card">
+            <div class="rec-card-header">
+                <h4 class="rec-name">${r.course_name}</h4>
+                <div class="rec-score">${r.match_score}% Match</div>
+            </div>
+            <div class="rec-meta">
+                <span class="badge badge-${r.difficulty.toLowerCase()}">${r.difficulty}</span>
+                <span class="rec-hours">&#9201; ${r.estimated_hours} hours</span>
+                <span class="rec-category">${r.category}</span>
+            </div>
+            <p class="rec-description">${r.description}</p>
+            ${r.explanation ? `<div class="rec-explanation"><strong>Why recommended:</strong> ${r.explanation}</div>` : ''}
+            ${r.prerequisites_list && r.prerequisites_list.length > 0 ? `
+                <div class="rec-prereqs">
+                    <strong>Prerequisites:</strong>
+                    ${r.prerequisites_list.map(p => `<span class="prereq-tag">&#10003; ${p}</span>`).join('')}
+                </div>
+            ` : ''}
+            <div class="rec-actions">
+                <button class="btn btn-sm btn-primary" onclick="feedbackAction('${r.course_name}', 'completed')">Completed</button>
+                <button class="btn btn-sm btn-outline" onclick="feedbackAction('${r.course_name}', 'interested')">Interested</button>
+                <button class="btn btn-sm btn-outline" onclick="feedbackAction('${r.course_name}', 'skip')">Skip</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function feedbackAction(course, action) {
+    fetch('/api/feedback', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({course_name: course, action: action})
+    })
+    .then(r => r.json())
+    .then(result => {
+        if (result.success) {
+            showToast(result.message);
+        }
+    });
+}
+
+function showToast(msg) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = msg;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+// Load initial recommendations
+window.addEventListener('load', () => getRecommendations());
+</script>
+{% endblock %}

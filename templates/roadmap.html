@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Learning Path - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Learning Path</h1>
+    <p class="page-subtitle">Your personalized roadmap to {{ profile.career_goal }}.</p>
+</div>
+
+<div class="roadmap-controls">
+    <div class="roadmap-stats" id="roadmap-stats">
+        <div class="rm-stat">
+            <span class="rm-stat-label">Progress</span>
+            <span class="rm-stat-value" id="rm-progress">--%</span>
+        </div>
+        <div class="rm-stat">
+            <span class="rm-stat-label">Completed</span>
+            <span class="rm-stat-value" id="rm-completed">0/0</span>
+        </div>
+        <div class="rm-stat">
+            <span class="rm-stat-label">Est. Hours Left</span>
+            <span class="rm-stat-value" id="rm-hours">--</span>
+        </div>
+    </div>
+    <button class="btn btn-primary" onclick="generateRoadmap()">Refresh Roadmap</button>
+</div>
+
+<div class="roadmap-container" id="roadmap-container">
+    <div class="loading-text">Loading your personalized roadmap...</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/roadmap.js') }}"></script>
+{% endblock %}

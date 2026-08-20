@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnPath AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="page-transition" aria-hidden="true"></div>
+    {% block body %}
+    <div class="app-layout">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">&#9672;</span>
+                    <span class="logo-text">LearnPath <span class="logo-ai">AI</span></span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">
+                    <span class="nav-icon">&#9632;</span> Dashboard
+                </a></li>
+                <li><a href="/profile" class="nav-link {% if request.path == '/profile' %}active{% endif %}">
+                    <span class="nav-icon">&#9679;</span> My Profile
+                </a></li>
+                <li><a href="/recommendations" class="nav-link {% if request.path == '/recommendations' %}active{% endif %}">
+                    <span class="nav-icon">&#9733;</span> Recommendations
+                </a></li>
+                <li><a href="/skills" class="nav-link {% if request.path == '/skills' %}active{% endif %}">
+                    <span class="nav-icon">&#9881;</span> Skill Gaps
+                </a></li>
+                <li><a href="/roadmap" class="nav-link {% if request.path == '/roadmap' %}active{% endif %}">
+                    <span class="nav-icon">&#10148;</span> Learning Path
+                </a></li>
+                <li><a href="/assistant" class="nav-link {% if request.path == '/assistant' %}active{% endif %}">
+                    <span class="nav-icon">&#9998;</span> AI Assistant
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="avatar">{{ profile.name[0] if profile and profile.name else 'L' }}</div>
+                    <div class="user-info">
+                        <span class="user-name">{{ profile.name if profile else 'Learner' }}</span>
+                        <span class="user-goal">{{ profile.career_goal if profile else 'Set your goal' }}</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" onclick="toggleSidebar()">&#9776;</button>
+                <div class="top-bar-right">
+                    <span class="career-badge">{{ profile.career_goal if profile else 'No goal set' }}</span>
+                    <a href="/onboarding" class="btn btn-sm btn-outline">Re-Onboard</a>
+                </div>
+            </header>
+
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
