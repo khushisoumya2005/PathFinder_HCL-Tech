@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="page-subtitle">Welcome back, {{ profile.name }}. Here's your learning overview.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-label">Career Goal</div>
+        <div class="stat-value" id="career-goal">{{ profile.career_goal }}</div>
+        <div class="stat-sub">Target career path</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Current Phase</div>
+        <div class="stat-value" id="current-phase">--</div>
+        <div class="stat-sub" id="phase-sub">Calculating...</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Skill Coverage</div>
+        <div class="stat-value" id="coverage-pct">--%</div>
+        <div class="stat-sub" id="coverage-sub">Analyzing skills</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Courses Completed</div>
+        <div class="stat-value" id="completed-count">0</div>
+        <div class="stat-sub" id="completed-sub">Keep going!</div>
+    </div>
+</div>
+
+<div class="dashboard-panels">
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Your Skills</h3>
+        </div>
+        <div class="panel-body" id="skill-bars">
+            <div class="loading-text">Loading skills...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Skill Gaps</h3>
+        </div>
+        <div class="panel-body" id="gap-list">
+            <div class="loading-text">Analyzing gaps...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Top Recommendation</h3>
+        </div>
+        <div class="panel-body" id="top-rec">
+            <div class="loading-text">Finding recommendations...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Recent Feedback</h3>
+        </div>
+        <div class="panel-body" id="recent-feedback">
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

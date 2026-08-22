@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.log
+*.joblib
+.env
+venv/
+.venv/
+submission.csv
+*.egg-info/
+dist/
+build/
+.DS_Store
+Thumbs.db
+server.err
+server.log

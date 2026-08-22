@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - LearnPath AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="onboarding-body">
+    <div class="onboarding-container">
+        <div class="onboarding-sidebar">
+            <div class="logo">
+                <span class="logo-icon">&#9672;</span>
+                <span class="logo-text">LearnPath <span class="logo-ai">AI</span></span>
+            </div>
+            <div class="onboarding-steps" id="ob-steps">
+                <div class="ob-step active" data-step="1">
+                    <div class="ob-step-num">1</div>
+                    <span>About You</span>
+                </div>
+                <div class="ob-step" data-step="2">
+                    <div class="ob-step-num">2</div>
+                    <span>Your Skills</span>
+                </div>
+                <div class="ob-step" data-step="3">
+                    <div class="ob-step-num">3</div>
+                    <span>Career Goal</span>
+                </div>
+                <div class="ob-step" data-step="4">
+                    <div class="ob-step-num">4</div>
+                    <span>Preferences</span>
+                </div>
+                <div class="ob-step" data-step="5">
+                    <div class="ob-step-num">5</div>
+                    <span>Generate Path</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="onboarding-main">
+            <div class="onboarding-panels">
+                <!-- Step 1: About You -->
+                <div class="ob-panel active" id="ob-panel-1">
+                    <h2>Tell Us About Yourself</h2>
+                    <p class="ob-subtitle">You can type naturally - our AI will understand.</p>
+                    <div class="ob-alt-mode">
+                        <button class="btn btn-sm btn-outline" onclick="showManualMode()">Prefer form input?</button>
+                    </div>
+                    <div id="natural-mode">
+                        <textarea id="ob-text-input" class="form-input form-textarea" rows="5" placeholder="Example: I am a third-year AIML student. I know Python, SQL and basic machine learning. I want to become a data scientist and I prefer hands-on projects."></textarea>
+                        <button class="btn btn-primary btn-lg" onclick="analyzeNaturalInput()">Analyze My Profile</button>
+                    </div>
+                    <div id="manual-mode" style="display:none;">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="ob-name" class="form-input" placeholder="Enter your name">
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="goToStep(2)">Continue</button>
+                    </div>
+                    <div id="ob-analyze-loading" style="display:none;">
+                        <div class="ob-loading">
+                            <div class="ob-loading-bar"></div>
+                            <p>Analyzing your profile...</p>
+                        </div>
+                    </div>
+                    <div id="ob-parsed-result" style="display:none;"></div>
+                </div>
+
+                <!-- Step 2: Skills -->
+                <div class="ob-panel" id="ob-panel-2">
+                    <h2>Your Current Skills</h2>
+                    <p class="ob-subtitle">Select or add the skills you already have.</p>
+                    <div class="ob-skills-input">
+                        <input type="text" id="ob-skill-input" class="form-input" placeholder="Type a skill and press Enter" onkeypress="if(event.key==='Enter')addObSkill()">
+                        <button class="btn btn-sm btn-primary" onclick="addObSkill()">Add</button>
+                    </div>
+                    <div class="ob-skills-list" id="ob-skills-list"></div>
+                    <div class="ob-skill-suggestions">
+                        <p>Popular skills:</p>
+                        <div class="skill-suggestions">
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('Python')">Python</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('SQL')">SQL</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('JavaScript')">JavaScript</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('Machine Learning')">Machine Learning</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('Pandas')">Pandas</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('React')">React</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('Docker')">Docker</button>
+                            <button class="skill-suggest-btn" onclick="addSuggestedSkill('AWS')">AWS</button>
+                        </div>
+                    </div>
+                    <div class="ob-nav">
+                        <button class="btn btn-outline" onclick="goToStep(1)">Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(3)">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Career Goal -->
+                <div class="ob-panel" id="ob-panel-3">
+                    <h2>What's Your Career Goal?</h2>
+                    <p class="ob-subtitle">Choose the role you're working toward.</p>
+                    <div class="ob-career-grid" id="ob-career-grid">
+                        <div class="ob-career-card" onclick="selectCareer(this, 'Data Scientist')">
+                            <div class="ob-career-icon">&#128202;</div>
+                            <h4>Data Scientist</h4>
+                            <p>Analyze data, build models, and drive insights.</p>
+                        </div>
+                        <div class="ob-career-card" onclick="selectCareer(this, 'Machine Learning Engineer')">
+                            <div class="ob-career-icon">&#129302;</div>
+                            <h4>ML Engineer</h4>
+                            <p>Build and deploy machine learning systems.</p>
+                        </div>
+                        <div class="ob-career-card" onclick="selectCareer(this, 'Full Stack Developer')">
+                            <div class="ob-career-icon">&#128187;</div>
+                            <h4>Full Stack Developer</h4>
+                            <p>Build complete web applications.</p>
+                        </div>
+                        <div class="ob-career-card" onclick="selectCareer(this, 'Cloud/DevOps Engineer')">
+                            <div class="ob-career-icon">&#9729;</div>
+                            <h4>Cloud/DevOps Engineer</h4>
+                            <p>Manage cloud infrastructure and CI/CD.</p>
+                        </div>
+                        <div class="ob-career-card" onclick="selectCareer(this, 'Data Engineer')">
+                            <div class="ob-career-icon">&#128451;</div>
+                            <h4>Data Engineer</h4>
+                            <p>Build data pipelines and infrastructure.</p>
+                        </div>
+                        <div class="ob-career-card" onclick="selectCareer(this, 'AI/Deep Learning Engineer')">
+                            <div class="ob-career-icon">&#129504;</div>
+                            <h4>AI/DL Engineer</h4>
+                            <p>Build deep learning models and AI systems.</p>
+                        </div>
+                    </div>
+                    <div class="ob-nav">
+                        <button class="btn btn-outline" onclick="goToStep(2)">Back</button>
+                        <button class="btn btn-primary" onclick="goToStep(4)">Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Preferences -->
+                <div class="ob-panel" id="ob-panel-4">
+                    <h2>Learning Preferences</h2>
+                    <p class="ob-subtitle">How do you prefer to learn?</p>
+                    <div class="form-group">
+                        <label>Experience Level</label>
+                        <div class="ob-radio-group">
+                            <label class="ob-radio"><input type="radio" name="ob-exp" value="Beginner"> Beginner</label>
+                            <label class="ob-radio"><input type="radio" name="ob-exp" value="Intermediate" checked> Intermediate</label>
+                            <label class="ob-radio"><input type="radio" name="ob-exp" value="Advanced"> Advanced</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Learning Style</label>
+                        <div class="ob-radio-group">
+                            <label class="ob-radio"><input type="radio" name="ob-pref" value="Project-based" checked> Project-based</label>
+                            <label class="ob-radio"><input type="radio" name="ob-pref" value="Video-based"> Video-based</label>
+                            <label class="ob-radio"><input type="radio" name="ob-pref" value="Reading"> Reading</label>
+                            <label class="ob-radio"><input type="radio" name="ob-pref" value="Mixed"> Mixed</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Weekly Learning Hours</label>
+                        <input type="number" id="ob-hours" class="form-input" value="10" min="1" max="60">
+                    </div>
+                    <div class="ob-nav">
+                        <button class="btn btn-outline" onclick="goToStep(3)">Back</button>
+                        <button class="btn btn-primary btn-lg" onclick="goToStep(5)">Generate My Learning Path</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Generating -->
+                <div class="ob-panel" id="ob-panel-5">
+                    <div class="ob-generating" id="ob-generating">
+                        <div class="ob-gen-icon">&#9672;</div>
+                        <h2>Building Your Learning Path</h2>
+                        <div class="ob-gen-steps" id="ob-gen-steps">
+                            <div class="ob-gen-step" data-delay="0">
+                                <span class="gen-dot"></span> Analyzing your profile...
+                            </div>
+                            <div class="ob-gen-step" data-delay="1000">
+                                <span class="gen-dot"></span> Identifying skill gaps...
+                            </div>
+                            <div class="ob-gen-step" data-delay="2000">
+                                <span class="gen-dot"></span> Running ML recommendation engine...
+                            </div>
+                            <div class="ob-gen-step" data-delay="3000">
+                                <span class="gen-dot"></span> Finding relevant learning resources...
+                            </div>
+                            <div class="ob-gen-step" data-delay="4000">
+                                <span class="gen-dot"></span> Building your personalized roadmap...
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ob-complete" id="ob-complete" style="display:none;">
+                        <div class="ob-gen-icon">&#10003;</div>
+                        <h2>Your Learning Path is Ready!</h2>
+                        <p>We've analyzed your profile and created a personalized roadmap.</p>
+                        <a href="/dashboard" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let obState = {
+        name: '',
+        skills: [],
+        career: 'Data Scientist',
+        experience: 'Intermediate',
+        preference: 'Project-based',
+        hours: 10,
+        interests: []
+    };
+
+    function goToStep(n) {
+        document.querySelectorAll('.ob-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('ob-panel-' + n).classList.add('active');
+        document.querySelectorAll('.ob-step').forEach(s => {
+            s.classList.remove('active');
+            if (parseInt(s.dataset.step) <= n) s.classList.add('completed');
+        });
+        document.querySelector(`.ob-step[data-step="${n}"]`).classList.add('active');
+        if (n === 5) generateProfile();
+    }
+
+    function analyzeNaturalInput() {
+        const text = document.getElementById('ob-text-input').value;
+        if (!text.trim()) return;
+        document.getElementById('natural-mode').style.display = 'none';
+        document.getElementById('ob-analyze-loading').style.display = 'block';
+
+        fetch('/api/analyze-profile', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text: text})
+        })
+        .then(r => r.json())
+        .then(result => {
+            if (result.success && result.parsed) {
+                const p = result.parsed;
+                obState.name = p.name || 'Learner';
+                obState.skills = p.skills || [];
+                obState.career = p.career_goal || 'Data Scientist';
+                obState.experience = p.experience || 'Intermediate';
+                obState.preference = p.learning_preference || 'Mixed';
+                obState.hours = p.weekly_hours || 10;
+                obState.interests = p.interests || [];
+
+                document.getElementById('ob-analyze-loading').style.display = 'none';
+                document.getElementById('ob-parsed-result').style.display = 'block';
+                document.getElementById('ob-parsed-result').innerHTML = `
+                    <div class="ob-parsed-card">
+                        <h3>We found your profile:</h3>
+                        <div class="ob-parsed-fields">
+                            <div><strong>Name:</strong> ${obState.name}</div>
+                            <div><strong>Skills:</strong> ${obState.skills.join(', ')}</div>
+                            <div><strong>Career Goal:</strong> ${obState.career}</div>
+                            <div><strong>Experience:</strong> ${obState.experience}</div>
+                            <div><strong>Preference:</strong> ${obState.preference}</div>
+                        </div>
+                        <div class="ob-nav">
+                            <button class="btn btn-outline" onclick="retryInput()">Try Again</button>
+                            <button class="btn btn-primary" onclick="applyParsedAndContinue()">Looks Good, Continue</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('ob-analyze-loading').style.display = 'none';
+                document.getElementById('natural-mode').style.display = 'block';
+                alert('Could not parse your input. Please try again or use manual mode.');
+            }
+        })
+        .catch(() => {
+            document.getElementById('ob-analyze-loading').style.display = 'none';
+            document.getElementById('natural-mode').style.display = 'block';
+        });
+    }
+
+    function applyParsedAndContinue() {
+        // Apply to form state
+        goToStep(2);
+        renderObSkills();
+    }
+
+    function retryInput() {
+        document.getElementById('natural-mode').style.display = 'block';
+        document.getElementById('ob-analyze-loading').style.display = 'none';
+        document.getElementById('ob-parsed-result').style.display = 'none';
+    }
+
+    function showManualMode() {
+        document.getElementById('natural-mode').style.display = 'none';
+        document.getElementById('manual-mode').style.display = 'block';
+    }
+
+    function renderObSkills() {
+        const list = document.getElementById('ob-skills-list');
+        list.innerHTML = obState.skills.map(s => `
+            <span class="skill-tag removable" onclick="removeObSkill('${s}')">${s} &times;</span>
+        `).join('');
+    }
+
+    function addObSkill() {
+        const input = document.getElementById('ob-skill-input');
+        const skill = input.value.trim();
+        if (skill && !obState.skills.includes(skill)) {
+            obState.skills.push(skill);
+            renderObSkills();
+        }
+        input.value = '';
+    }
+
+    function addSuggestedSkill(skill) {
+        if (!obState.skills.includes(skill)) {
+            obState.skills.push(skill);
+            renderObSkills();
+        }
+    }
+
+    function removeObSkill(skill) {
+        obState.skills = obState.skills.filter(s => s !== skill);
+        renderObSkills();
+    }
+
+    function selectCareer(el, career) {
+        document.querySelectorAll('.ob-career-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        obState.career = career;
+    }
+
+    function generateProfile() {
+        const expEl = document.querySelector('input[name="ob-exp"]:checked');
+        const prefEl = document.querySelector('input[name="ob-pref"]:checked');
+        obState.experience = expEl ? expEl.value : 'Intermediate';
+        obState.preference = prefEl ? prefEl.value : 'Mixed';
+        obState.hours = parseInt(document.getElementById('ob-hours').value) || 10;
+        obState.name = document.getElementById('ob-name')?.value || obState.name || 'Learner';
+
+        // Show animated loading
+        const steps = document.querySelectorAll('.ob-gen-step');
+        steps.forEach((step, i) => {
+            setTimeout(() => step.classList.add('active'), parseInt(step.dataset.delay));
+        });
+
+        // Save profile
+        fetch('/api/profile', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                id: 'demo',
+                name: obState.name,
+                experience: obState.experience,
+                skills: obState.skills,
+                interests: obState.interests,
+                career_goal: obState.career,
+                learning_preference: obState.preference,
+                weekly_hours: obState.hours,
+                completed_courses: [],
+                feedback_history: []
+            })
+        })
+        .then(r => r.json())
+        .then(() => {
+            // Also generate roadmap
+            return fetch('/api/roadmap', {method: 'POST'});
+        })
+        .then(() => {
+            setTimeout(() => {
+                document.getElementById('ob-generating').style.display = 'none';
+                document.getElementById('ob-complete').style.display = 'block';
+            }, 5500);
+        });
+    }
+
+    // Mark first step
+    document.querySelector('.ob-step[data-step="1"]').classList.add('active');
+    </script>
+</body>
+</html>

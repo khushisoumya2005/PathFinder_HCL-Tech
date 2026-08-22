@@ -1,0 +1,16 @@
+{
+  "id": "demo",
+  "name": "dd",
+  "experience": "Intermediate",
+  "skills": [
+    "SQL",
+    "Python"
+  ],
+  "interests": [],
+  "career_goal": "Data Scientist",
+  "learning_preference": "Mixed",
+  "weekly_hours": 10,
+  "completed_courses": [],
+  "feedback_history": [],
+  "progress": {}
+}

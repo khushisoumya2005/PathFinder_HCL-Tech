@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Skill Gaps - LearnPath AI{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Skill Gap Analysis</h1>
+    <p class="page-subtitle">See your current skills vs. what {{ profile.career_goal }} requires.</p>
+</div>
+
+<div class="skills-layout">
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Your Current Skills</h3>
+        </div>
+        <div class="panel-body" id="skill-bars">
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Skill Coverage</h3>
+        </div>
+        <div class="panel-body">
+            <div class="coverage-display" id="coverage-display">
+                <div class="loading-text">Analyzing...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>High Priority Gaps</h3>
+        </div>
+        <div class="panel-body" id="high-gaps">
+            <div class="loading-text">Analyzing...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Medium Priority Gaps</h3>
+        </div>
+        <div class="panel-body" id="medium-gaps">
+            <div class="loading-text">Analyzing...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Nice-to-Have Skills</h3>
+        </div>
+        <div class="panel-body" id="low-gaps">
+            <div class="loading-text">Analyzing...</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>All Required Skills</h3>
+        </div>
+        <div class="panel-body" id="all-skills-chart">
+            <div class="loading-text">Loading...</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+window.addEventListener('load', loadSkillGaps);
+
+function loadSkillGaps() {
+    fetch('/api/skill-gaps')
+    .then(r => r.json())
+    .then(data => {
+        if (!data.success) return;
+        const gaps = data.gaps;
+        const levels = data.skill_levels;
+
+        // Coverage display
+        document.getElementById('coverage-display').innerHTML = `
+            <div class="coverage-ring">
+                <div class="coverage-pct">${gaps.coverage_percentage}%</div>
+                <div class="coverage-label">Coverage</div>
+            </div>
+            <div class="coverage-details">
+                <span>${gaps.matched_count} of ${gaps.total_required} required skills matched</span>
+            </div>
+        `;
+
+        // Skill bars
+        const barsHtml = levels.filter(l => l.required).map(l => {
+            const pct = l.level;
+            const color = pct >= 80 ? 'var(--green)' : pct >= 40 ? 'var(--yellow)' : 'var(--red)';
+            return `
+                <div class="skill-bar-row">
+                    <span class="skill-bar-name">${l.skill}</span>
+                    <div class="skill-bar-track">
+                        <div class="skill-bar-fill" style="width:${pct}%;background:${color}"></div>
+                    </div>
+                    <span class="skill-bar-pct">${pct}%</span>
+                </div>
+            `;
+        }).join('');
+        document.getElementById('skill-bars').innerHTML = barsHtml;
+
+        // Gap lists
+        renderGapList('high-gaps', gaps.high_priority_gaps, 'HIGH');
+        renderGapList('medium-gaps', gaps.medium_priority_gaps, 'MEDIUM');
+        renderGapList('low-gaps', gaps.low_priority_gaps, 'LOW');
+
+        // All skills chart
+        document.getElementById('all-skills-chart').innerHTML = levels.map(l => `
+            <div class="skill-chart-item ${l.has_skill ? 'has-skill' : 'no-skill'}">
+                <span class="skill-dot ${l.has_skill ? 'filled' : ''}"></span>
+                <span>${l.skill}</span>
+                <span class="skill-required">${l.required ? 'Required' : 'Optional'}</span>
+            </div>
+        `).join('');
+    });
+}
+
+function renderGapList(elementId, gaps, priority) {
+    const el = document.getElementById(elementId);
+    if (!gaps || gaps.length === 0) {
+        el.innerHTML = '<p class="empty-state">No gaps at this priority level.</p>';
+        return;
+    }
+    const cls = priority === 'HIGH' ? 'gap-high' : priority === 'MEDIUM' ? 'gap-medium' : 'gap-low';
+    el.innerHTML = gaps.map(g => `
+        <div class="gap-item ${cls}">
+            <span class="gap-name">${g}</span>
+            <span class="gap-priority">${priority}</span>
+        </div>
+    `).join('');
+}
+</script>
+{% endblock %}

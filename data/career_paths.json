@@ -1,0 +1,347 @@
+{
+  "Data Scientist": {
+    "title": "Data Scientist",
+    "description": "Extract insights and build predictive models from complex datasets to drive business decisions and innovation.",
+    "required_skills": [
+      "Python Programming",
+      "SQL",
+      "Machine Learning",
+      "Statistics",
+      "Data Analysis",
+      "Data Visualization",
+      "Pandas",
+      "NumPy",
+      "Probability"
+    ],
+    "optional_skills": [
+      "Deep Learning",
+      "NLP",
+      "Time Series Analysis",
+      "Bayesian Statistics",
+      "R",
+      "Tableau",
+      "Power BI",
+      "Feature Engineering",
+      "Linear Algebra",
+      "Calculus"
+    ],
+    "phases": [
+      {
+        "name": "Foundation",
+        "skills": ["Python Programming", "SQL", "Statistics", "Probability", "Data Analysis", "Excel"]
+      },
+      {
+        "name": "Core Data Science",
+        "skills": ["Pandas", "NumPy", "Data Visualization", "Data Analysis with Pandas", "Linear Algebra", "Calculus"]
+      },
+      {
+        "name": "Machine Learning",
+        "skills": ["Machine Learning", "Feature Engineering", "Time Series Analysis", "R", "Bayesian Statistics"]
+      },
+      {
+        "name": "Advanced & Specialization",
+        "skills": ["Deep Learning", "NLP", "Tableau", "Power BI", "Model Deployment"]
+      }
+    ]
+  },
+  "Machine Learning Engineer": {
+    "title": "Machine Learning Engineer",
+    "description": "Design, build, and deploy machine learning systems and models into production environments at scale.",
+    "required_skills": [
+      "Python Programming",
+      "Machine Learning",
+      "Deep Learning",
+      "TensorFlow",
+      "PyTorch",
+      "Docker",
+      "Git",
+      "REST API"
+    ],
+    "optional_skills": [
+      "Kubernetes",
+      "AWS",
+      "MLOps",
+      "Model Deployment",
+      "C++",
+      "Feature Engineering",
+      "Spark",
+      "CI/CD"
+    ],
+    "phases": [
+      {
+        "name": "Programming & Math Foundations",
+        "skills": ["Python Programming", "Linear Algebra", "Calculus", "Probability", "Statistics", "Git"]
+      },
+      {
+        "name": "Machine Learning Core",
+        "skills": ["Machine Learning", "Pandas", "NumPy", "Feature Engineering", "Data Analysis"]
+      },
+      {
+        "name": "Deep Learning & Frameworks",
+        "skills": ["Deep Learning", "TensorFlow", "PyTorch", "Computer Vision", "NLP"]
+      },
+      {
+        "name": "Production & Deployment",
+        "skills": ["Docker", "REST API", "Model Deployment", "MLOps", "AWS", "CI/CD"]
+      },
+      {
+        "name": "Scale & Optimization",
+        "skills": ["Kubernetes", "Spark", "C++", "Reinforcement Learning"]
+      }
+    ]
+  },
+  "Full Stack Developer": {
+    "title": "Full Stack Developer",
+    "description": "Build complete web applications encompassing both frontend user interfaces and backend server logic.",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "HTML/CSS",
+      "SQL",
+      "Git",
+      "REST API",
+      "TypeScript"
+    ],
+    "optional_skills": [
+      "Angular",
+      "Vue.js",
+      "MongoDB",
+      "PostgreSQL",
+      "Docker",
+      "GraphQL",
+      "CI/CD",
+      "Python Programming"
+    ],
+    "phases": [
+      {
+        "name": "Web Fundamentals",
+        "skills": ["HTML/CSS", "JavaScript", "Git", "REST API"]
+      },
+      {
+        "name": "Frontend Development",
+        "skills": ["React", "TypeScript", "Angular", "Vue.js"]
+      },
+      {
+        "name": "Backend Development",
+        "skills": ["Node.js", "SQL", "PostgreSQL", "MongoDB", "GraphQL"]
+      },
+      {
+        "name": "DevOps & Deployment",
+        "skills": ["Docker", "CI/CD", "AWS"]
+      }
+    ]
+  },
+  "Cloud/DevOps Engineer": {
+    "title": "Cloud/DevOps Engineer",
+    "description": "Design, implement, and manage cloud infrastructure, CI/CD pipelines, and DevOps practices for scalable and reliable systems.",
+    "required_skills": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Linux",
+      "Git",
+      "CI/CD",
+      "Python Programming",
+      "DevOps"
+    ],
+    "optional_skills": [
+      "Azure",
+      "GCP",
+      "Terraform",
+      "Ansible",
+      "Go",
+      "Kafka",
+      "Redis",
+      "Monitoring"
+    ],
+    "phases": [
+      {
+        "name": "Foundations",
+        "skills": ["Linux", "Git", "Python Programming", "Networking Basics"]
+      },
+      {
+        "name": "Cloud Platforms",
+        "skills": ["AWS", "Azure", "GCP"]
+      },
+      {
+        "name": "Containerization & Orchestration",
+        "skills": ["Docker", "Kubernetes", "DevOps"]
+      },
+      {
+        "name": "CI/CD & Automation",
+        "skills": ["CI/CD", "Go", "Terraform", "Ansible"]
+      },
+      {
+        "name": "Observability & Scale",
+        "skills": ["Kafka", "Redis", "Monitoring", "Kubernetes Administration"]
+      }
+    ]
+  },
+  "Data Engineer": {
+    "title": "Data Engineer",
+    "description": "Design and maintain data architectures, pipelines, and infrastructure to enable efficient data processing and analytics.",
+    "required_skills": [
+      "Python Programming",
+      "SQL",
+      "ETL",
+      "Data Engineering",
+      "Spark",
+      "AWS",
+      "PostgreSQL",
+      "Git"
+    ],
+    "optional_skills": [
+      "Kafka",
+      "Airflow",
+      "Hadoop",
+      "Azure",
+      "GCP",
+      "Docker",
+      "Java",
+      "Go"
+    ],
+    "phases": [
+      {
+        "name": "Programming & Databases",
+        "skills": ["Python Programming", "SQL", "PostgreSQL", "Java"]
+      },
+      {
+        "name": "Data Fundamentals",
+        "skills": ["ETL", "Data Engineering", "Data Analysis", "Git"]
+      },
+      {
+        "name": "Big Data Technologies",
+        "skills": ["Spark", "Kafka", "Hadoop"]
+      },
+      {
+        "name": "Cloud & Orchestration",
+        "skills": ["AWS", "Azure", "GCP", "Docker", "Airflow"]
+      }
+    ]
+  },
+  "AI/Deep Learning Engineer": {
+    "title": "AI/Deep Learning Engineer",
+    "description": "Research and implement cutting-edge AI and deep learning models for complex tasks such as vision, language, and reasoning.",
+    "required_skills": [
+      "Python Programming",
+      "Deep Learning",
+      "TensorFlow",
+      "PyTorch",
+      "Linear Algebra",
+      "Calculus",
+      "Computer Vision",
+      "NLP"
+    ],
+    "optional_skills": [
+      "Reinforcement Learning",
+      "Kubernetes",
+      "Docker",
+      "AWS",
+      "C++",
+      "Model Deployment",
+      "MLOps",
+      "Feature Engineering"
+    ],
+    "phases": [
+      {
+        "name": "Mathematical Foundations",
+        "skills": ["Linear Algebra", "Calculus", "Probability", "Statistics"]
+      },
+      {
+        "name": "Programming & ML",
+        "skills": ["Python Programming", "Machine Learning", "Pandas", "NumPy"]
+      },
+      {
+        "name": "Deep Learning Core",
+        "skills": ["Deep Learning", "TensorFlow", "PyTorch", "Computer Vision", "NLP"]
+      },
+      {
+        "name": "Specialization & Research",
+        "skills": ["Reinforcement Learning", "C++", "Feature Engineering"]
+      },
+      {
+        "name": "Production AI Systems",
+        "skills": ["Docker", "Kubernetes", "AWS", "Model Deployment", "MLOps"]
+      }
+    ]
+  },
+  "Cybersecurity Analyst": {
+    "title": "Cybersecurity Analyst",
+    "description": "Protect organizations from cyber threats by monitoring networks, analyzing vulnerabilities, and responding to security incidents.",
+    "required_skills": [
+      "Cybersecurity",
+      "Linux",
+      "Networking",
+      "Python Programming",
+      "SQL",
+      "Git"
+    ],
+    "optional_skills": [
+      "Ethical Hacking",
+      "Cloud Security",
+      "AWS",
+      "Docker",
+      "C++",
+      "Blockchain"
+    ],
+    "phases": [
+      {
+        "name": "IT & Networking Fundamentals",
+        "skills": ["Linux", "SQL", "Networking"]
+      },
+      {
+        "name": "Security Foundations",
+        "skills": ["Cybersecurity", "Python Programming"]
+      },
+      {
+        "name": "Offensive Security",
+        "skills": ["Ethical Hacking"]
+      },
+      {
+        "name": "Cloud & Advanced Security",
+        "skills": ["AWS", "Cloud Security", "Docker", "Blockchain"]
+      }
+    ]
+  },
+  "Mobile Developer": {
+    "title": "Mobile Developer",
+    "description": "Design and build mobile applications for iOS, Android, and cross-platform environments.",
+    "required_skills": [
+      "JavaScript",
+      "Flutter",
+      "React",
+      "Git",
+      "REST API",
+      "HTML/CSS"
+    ],
+    "optional_skills": [
+      "Swift",
+      "Kotlin",
+      "Android Development",
+      "iOS Development",
+      "Angular",
+      "TypeScript",
+      "Node.js",
+      "MongoDB"
+    ],
+    "phases": [
+      {
+        "name": "Programming Fundamentals",
+        "skills": ["JavaScript", "Git", "HTML/CSS", "REST API"]
+      },
+      {
+        "name": "Cross-Platform Development",
+        "skills": ["Flutter", "React", "TypeScript"]
+      },
+      {
+        "name": "Native Development",
+        "skills": ["Swift", "Kotlin", "Android Development", "iOS Development"]
+      },
+      {
+        "name": "Backend & Deployment",
+        "skills": ["Node.js", "MongoDB", "Angular"]
+      }
+    ]
+  }
+}
